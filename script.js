@@ -7,3 +7,8 @@ function Book(author, title, pages, read) {
     this.read = read;
     this.id = crypto.randomUUID();
 }
+
+function addBookToLibrary(name, title, pages, read) {
+    let book = new Book(name, title, pages, read);
+    library.push(book);
+}
