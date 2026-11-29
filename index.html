@@ -13,40 +13,26 @@
         <div class="content">
             <button class="new-book">New Book</button>
             <div class="cards">
-                <div class="card">
-                    <div>
-                        <div>Harry Potter</div>
-                        <div>JK Rowling</div>
-                    </div>
-                    <div>
-                        <div>300 pages</div>
-                        <div>Status: Not Read</div>
-                    </div>
-                    <div class="delete-button">
-                        <button class="delete">Delete</button>
-                        <button class="status">Change</button>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
-    <div class="new-book-button">
-        <form>
+    <div class="new-book-button hide">
+        <form id="form" action="" method="post">
             <div class="title">
                 <label for="title">*Title</label>
-                <input class="bar" type="text" name="title" id="title" required maxlength="20">
+                <input class="bar title-input" type="text" name="title" id="title" required maxlength="20">
             </div>
             <div class="author">
                 <label for="author">*Author</label>
-                <input class="bar" type="text" name="author" id="author" required maxlength="20">
+                <input class="bar author-input" type="text" name="author" id="author" required maxlength="20">
             </div>
             <div class="pages">
                 <label for="pages">*Pages</label>
-                <input class="bar" type="number" name="pages" id="pages" required max="9999">
+                <input class="bar pages-input" type="number" name="pages" id="pages" required max="9999">
             </div>
             <div>
                 <div class="status">
-                    <input class="check" type="checkbox" id="status" name="status">
+                    <input class="check status-input" type="checkbox" id="status" name="status">
                     <label for="status">Read?</label>
                 </div>
             </div>

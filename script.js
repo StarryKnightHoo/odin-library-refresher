@@ -1,7 +1,9 @@
 let library = [];
 const cards = document.querySelector(".cards")
 const newBookButton = document.querySelector(".new-book")
-const submitBookButton = document.querySelector(".submit-book")
+const submitBookButton = document.querySelector(".submit-book");
+const form = document.getElementById("form");
+const formNode = document.querySelector(".new-book-button");
 
 function Book(title, author, pages, read) {
     this.title = title;
@@ -81,3 +83,20 @@ function deleteLibrary() {
 function removeFromLibrary(bookToRemove) {
     library = library.filter(book => book.title !== bookToRemove);
 }
+
+newBookButton.addEventListener("click", () => {
+    formNode.classList.toggle("hide");
+})
+
+
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    let titleInput = document.querySelector(".title-input").value;
+    let authorInput = document.querySelector(".author-input").value;
+    let pagesInput = document.querySelector(".pages-input").value;
+    let statusInput = document.querySelector(".status-input").checked;
+
+    addBookToLibrary(titleInput, authorInput, pagesInput, statusInput, library);
+    displayLibrary(library);
+    form.reset();
+})
