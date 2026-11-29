@@ -1,4 +1,4 @@
-const library = [];
+let library = [];
 const cards = document.querySelector(".cards")
 const newBookButton = document.querySelector(".new-book")
 const submitBookButton = document.querySelector(".submit-book")
@@ -53,6 +53,11 @@ function displayLibrary(library) {
         cardDiv.appendChild(buttons);
         buttons.appendChild(deleteButton);
         buttons.appendChild(changeButton);
+
+        deleteButton.addEventListener("click", () => {
+            removeFromLibrary(book.title);
+            cardDiv.remove();
+        })
     });
 }
 
@@ -61,4 +66,8 @@ function deleteLibrary() {
     books.forEach(book => {
         book.remove();
     })
+}
+
+function removeFromLibrary(bookToRemove) {
+    library = library.filter(book => book.title !== bookToRemove);
 }
