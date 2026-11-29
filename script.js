@@ -57,9 +57,19 @@ function displayLibrary(library) {
         deleteButton.addEventListener("click", () => {
             removeFromLibrary(book.title);
             cardDiv.remove();
-        })
+        });
+
+        changeButton.addEventListener("click", () => {
+            if (book.read === false) {
+                book.read = true;
+                statusDiv.textContent = "true";
+            } else if (book.read === true) {
+                book.read = false;
+                statusDiv.textContent = "false";
+            };
+        });
     });
-}
+};
 
 function deleteLibrary() {
     let books = document.querySelectorAll(".card");
