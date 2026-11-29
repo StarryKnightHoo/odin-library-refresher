@@ -1,14 +1,64 @@
 const library = [];
+const cards = document.querySelector(".cards")
+const newBookButton = document.querySelector(".new-book")
+const submitBookButton = document.querySelector(".submit-book")
 
-function Book(author, title, pages, read) {
-    this.author = author;
+function Book(title, author, pages, read) {
     this.title = title;
+    this.author = author;
     this.pages = pages;
     this.read = read;
     this.id = crypto.randomUUID();
 }
 
-function addBookToLibrary(name, title, pages, read) {
-    let book = new Book(name, title, pages, read);
+function addBookToLibrary(title, author, pages, read, library) {
+    let book = new Book(title, author, pages, read);
     library.push(book);
+}
+
+function displayLibrary(library) {
+    deleteLibrary();
+    library.forEach(book => {
+        let cardDiv = document.createElement("div");
+        cardDiv.classList.add("card");
+        let authorTitleDiv = document.createElement("div");
+
+        let authorDiv = document.createElement("div");
+        let titleDiv = document.createElement("div");
+
+        let pagesStatusDiv = document.createElement("div");
+        let pagesDiv = document.createElement("div");
+        let statusDiv = document.createElement("div");
+        let buttons = document.createElement("div");
+        buttons.classList.add("delete-button");
+        let deleteButton = document.createElement("button");
+        deleteButton.classList.add("delete");
+        let changeButton = document.createElement("button");
+        changeButton.classList.add("status");
+
+        titleDiv.textContent = book.title;
+        authorDiv.textContent = book.author;
+        pagesDiv.textContent = book.pages;
+        statusDiv.textContent = book.read;
+        deleteButton.textContent = "Delete";
+        changeButton.textContent = "Change";
+
+        cards.appendChild(cardDiv);
+        cardDiv.appendChild(authorTitleDiv);
+        authorTitleDiv.appendChild(titleDiv);
+        authorTitleDiv.appendChild(authorDiv);
+        cardDiv.appendChild(pagesStatusDiv);
+        pagesStatusDiv.appendChild(pagesDiv);
+        pagesStatusDiv.appendChild(statusDiv);
+        cardDiv.appendChild(buttons);
+        buttons.appendChild(deleteButton);
+        buttons.appendChild(changeButton);
+    });
+}
+
+function deleteLibrary() {
+    let books = document.querySelectorAll(".card");
+    books.forEach(book => {
+        book.remove();
+    })
 }
